@@ -14,22 +14,22 @@ Let's look at the following URL:_ http://localhost:8080/patient_portal/webapi/pa
 
 3) Next, we have **/webapi/**.  This means that the project is configured to accept REST API request after **/webapi/**. To explain this piece, let's look at the web.xml: 
 
-    <web-app version="2.5" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-     xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd">
-        <servlet>
-             <servlet-name>Jersey Web Application</servlet-name>
-             <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
-             <init-param>
-                  <param-name>jersey.config.server.provider.packages</param-name>
-                 <param-value>imran.patient_portal.resources</param-value>
-             </init-param>
-        <load-on-startup>1</load-on-startup>
-      </servlet>
-     <servlet-mapping>
-        <servlet-name>Jersey Web Application</servlet-name>
-        <url-pattern>/webapi/*</url-pattern>
-     </servlet-mapping>
-    </web-app>
+    > <web-app version="2.5" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+>      xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd">
+>         <servlet>
+>              <servlet-name>Jersey Web Application</servlet-name>
+>              <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+>              <init-param>
+>                   <param-name>jersey.config.server.provider.packages</param-name>
+>                  <param-value>imran.patient_portal.resources</param-value>
+>              </init-param>
+>         <load-on-startup>1</load-on-startup>
+>       </servlet>
+>      <servlet-mapping>
+>         <servlet-name>Jersey Web Application</servlet-name>
+>         <url-pattern>/webapi/*</url-pattern>
+>      </servlet-mapping>
+>     </web-app>
 
 In the web.xml above, there is one pre-configured Servlet which is mapped to /webapi/. So, whenever a URL request is received that contains /webapi/, the ServletContainer will handle the request. 
 
