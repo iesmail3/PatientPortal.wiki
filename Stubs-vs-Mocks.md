@@ -79,6 +79,7 @@ This class stubs the getStudentCourses and returns a hard coded list of courses.
 		 `StudentBusinessImpl studentBusinessImpl = new StudentBusinessImpl(student); `
 		 
 		 `//Call the course method and pass any name since the result is not dependent on name`
+                `  //This method will now access the StudentStub object and retrieve the hard coded data` 
 		 `List<String> getJavaCourses = studentBusinessImpl.filterCourses("dummy"); `
 		 
 		`//check if the size is same `
@@ -91,17 +92,67 @@ This class stubs the getStudentCourses and returns a hard coded list of courses.
 
 `}`
 
-THAT'S IT!!! We have succesfully created a stub class and tested our results. 
+THAT'S IT!!! We have successfully created a stub class and tested our results. 
 
 ### **Disadvantage of Stub**
 
-A major disadvantage of stub is trsting for dynamic conditions. In otherwords, what if we wanted to test for a scenario for an empty list or a list with three values or a list with two values? We will basically have to tweak the StudentImpl code to handle all these scenarios. Hence, the code becomes complex and messy. 
+A major disadvantage of stub is testing for dynamic conditions. In other words, what if we wanted to test for a scenario for an empty list or a list with three values or a list with two values? We will basically have to tweak the **StudentImpl ** code to handle all these scenarios. Hence, the code becomes complex and messy. 
 
-Also, what if we add another method in the interface ? The StudentImpl class will have to implement the method and again will have alot of things to maintain. 
+Also, what if we add another method in the interface ? The **StudentImpl** class will have to implement the method and again will have alot of things to maintain. 
 
 To avoid this, we use _Mock_.
 
 
 ### **Mocking with Mockito **
 
+Mocks are objects that simulate the behavior of real objects and they are dynamically created at run time. No need to create classes to hard code data. 
 
+### **1. Add the following static imports** 
+
+Window > Preferences > Java > Editor > Content Assist > Favorites
+org.junit.Assert
+org.mockito.BDDMockito
+org.mockito.Mockito
+org.hamcrest.Matchers
+org.hamcrest.CoreMatchers
+
+
+2. Create a mock class for the Student business logic. 
+
+### **StudentBusinessImplMockTest**
+
+`public class StudentBusinessImplMock {`
+
+	`@Test`
+	`public void testFilterCourses_usingAMock() {`
+		
+		`//create a mock implementation object of the student interface `
+		`//Unlike in stub example, we did not create any student stub class `
+		`// and did not hard code any data `
+		 `IStudent student = mock(IStudent.class) ;`
+		 
+		 
+		 `//Tell mockito what to return when we pass name = "Dummy"`
+		`// We have to tell our mock what to return otherwise it will return null `
+		 `List<String> courses = Arrays.asList("Java For Beginners", "Advanced Data Structures");`
+		 `when(student.getStudentCourses("Dummy")).thenReturn(courses);`
+		 
+		 
+		 `//Create an instance of StudentBusinessImpl and pass the mock object `
+		 `StudentBusinessImpl studentBusinessImpl = new StudentBusinessImpl(student); `
+		 
+		 `//Call the course method and pass any name since the result is not dependent on name`
+		 `// This method internally calls the getCourses method of the mock object`
+		 `List<String> getJavaCourses = studentBusinessImpl.filterCourses("Dummy"); `
+		 
+		`//check if the size is same `
+		 `assertEquals(1, getJavaCourses.size()); `
+		 `//check if the content is same `
+		 `assertEquals("Java For Beginners", getJavaCourses.get(0));`
+		 
+		 
+	`}`
+
+`}`
+
+As you can see from the code, no Stub Class with dummy values was created. The data was created in the method using mockito. 
