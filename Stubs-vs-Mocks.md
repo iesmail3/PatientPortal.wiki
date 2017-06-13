@@ -155,4 +155,4 @@ org.hamcrest.CoreMatchers
 
 `}`
 
-As you can see from the code, no Stub Class with dummy values was created. The data was created in the method using mockito. 
+As you can see from the code, no Stub Class with dummy values was created. The data was created in the method using mockito. So now, if I want to test for an ampty list scenario, the only class that I am dealing with is this class. Therefore, I will just create another method and tell mockito to return an empty list. 
